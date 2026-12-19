@@ -1,33 +1,38 @@
 import { Footer } from './components/layout/Footer'
 import { Header } from './components/layout/Header'
-import { Benefits } from './components/sections/Benefits'
-import { Contact } from './components/sections/Contact'
-import { FAQ } from './components/sections/FAQ'
-import { Features } from './components/sections/Features'
-import { Hero } from './components/sections/Hero'
-import { HowItWorks } from './components/sections/HowItWorks'
-import { Products } from './components/sections/Products'
-import { Testimonials } from './components/sections/Testimonials'
-import { TrustStrip } from './components/sections/TrustStrip'
-import { UseCases } from './components/sections/UseCases'
-import { ValueProposition } from './components/sections/ValueProposition'
+import { useLocation } from './lib/router'
+import { AboutPage } from './pages/AboutPage'
+import { ContactPage } from './pages/ContactPage'
+import { HomePage } from './pages/HomePage'
+import { ProductsPage } from './pages/ProductsPage'
+import { ServicesPage } from './pages/ServicesPage'
+import { NotFoundPage, PrivacyPage, TermsPage } from './pages/SimplePages'
+
+const routes: Record<string, () => React.JSX.Element> = {
+  '/': HomePage,
+  '/services': ServicesPage,
+  '/products': ProductsPage,
+  '/about': AboutPage,
+  '/contact': ContactPage,
+  '/privacy': PrivacyPage,
+  '/terms': TermsPage,
+}
 
 function App() {
+  const { pathname } = useLocation()
+  const Page = routes[pathname] ?? NotFoundPage
+
   return (
     <>
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-lime focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-ink"
+      >
+        Skip to content
+      </a>
       <Header />
-      <main>
-        <Hero />
-        <TrustStrip />
-        <Products />
-        <ValueProposition />
-        <Features />
-        <HowItWorks />
-        <UseCases />
-        <Benefits />
-        <Testimonials />
-        <FAQ />
-        <Contact />
+      <main id="main">
+        <Page key={pathname} />
       </main>
       <Footer />
     </>

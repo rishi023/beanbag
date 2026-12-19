@@ -1,48 +1,50 @@
-import { forwardRef, type ButtonHTMLAttributes } from 'react'
+import { type ButtonHTMLAttributes, forwardRef } from 'react'
+import { Link } from './Link'
 import { cn } from '../../lib/utils'
 
-type ButtonVariant = 'primary' | 'secondary' | 'ghost'
+type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'white'
 type ButtonSize = 'sm' | 'md' | 'lg'
-
-interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: ButtonVariant
-  size?: ButtonSize
-  asChild?: boolean
-}
 
 const variantStyles: Record<ButtonVariant, string> = {
   primary:
-    'bg-white text-black hover:bg-zinc-100 active:bg-zinc-200 focus-visible:ring-white/50',
+    'bg-lime text-ink shadow-[0_0_0_1px_rgba(184,249,87,0.4),0_8px_30px_-8px_rgba(184,249,87,0.5)] hover:bg-lime-strong hover:shadow-[0_0_0_1px_rgba(184,249,87,0.6),0_10px_40px_-6px_rgba(184,249,87,0.6)] focus-visible:ring-lime/60',
+  white: 'bg-white text-ink hover:bg-zinc-200 focus-visible:ring-white/50',
   secondary:
-    'border border-white/15 bg-transparent text-white hover:border-white/30 hover:bg-white/5 active:bg-white/10 focus-visible:ring-white/30',
-  ghost:
-    'bg-transparent text-zinc-400 hover:text-white hover:bg-white/5 focus-visible:ring-white/30',
+    'border border-line-strong bg-white/[0.03] text-white backdrop-blur hover:border-white/25 hover:bg-white/[0.07] focus-visible:ring-white/30',
+  ghost: 'text-zinc-400 hover:bg-white/5 hover:text-white focus-visible:ring-white/30',
 }
 
 const sizeStyles: Record<ButtonSize, string> = {
   sm: 'h-9 px-4 text-sm',
   md: 'h-11 px-5 text-sm',
-  lg: 'h-12 px-6 text-base',
+  lg: 'h-12 px-6 text-[15px]',
+}
+
+const base =
+  'group/btn inline-flex select-none items-center justify-center gap-2 whitespace-nowrap rounded-full font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-ink active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50'
+
+function buttonClasses(variant: ButtonVariant = 'primary', size: ButtonSize = 'md', className?: string) {
+  return cn(base, variantStyles[variant], sizeStyles[size], className)
+}
+
+interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+  variant?: ButtonVariant
+  size?: ButtonSize
 }
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant = 'primary', size = 'md', children, ...props }, ref) => (
-    <button
-      ref={ref}
-      className={cn(
-        'inline-flex items-center justify-center gap-2 rounded-lg font-semibold transition-all duration-200',
-        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-black',
-        'disabled:pointer-events-none disabled:opacity-50',
-        'active:scale-[0.98]',
-        variantStyles[variant],
-        sizeStyles[size],
-        className,
-      )}
-      {...props}
-    >
-      {children}
-    </button>
+  ({ className, variant = 'primary', size = 'md', type = 'button', ...props }, ref) => (
+    <button ref={ref} type={type} className={buttonClasses(variant, size, className)} {...props} />
   ),
 )
-
 Button.displayName = 'Button'
+
+interface ButtonLinkProps extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
+  to: string
+  variant?: ButtonVariant
+  size?: ButtonSize
+}
+
+export function ButtonLink({ to, variant = 'primary', size = 'md', className, ...props }: ButtonLinkProps) {
+  return <Link to={to} className={buttonClasses(variant, size, className)} {...props} />
+}

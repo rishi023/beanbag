@@ -1,68 +1,101 @@
+import { site } from './site'
+
 export interface Product {
-  id: string
+  id: 'schooldash' | 'collegedash'
   name: string
-  tagline: string
+  status: 'live' | 'soon'
+  statusLabel: string
+  segment: string
+  subtitle: string
+  /** Homepage card copy. */
   description: string
-  href: string
-  category: string
-  accent: 'sky' | 'violet'
   features: string[]
+  /** Products page copy. */
+  longDescription: string
+  capabilities: string[]
+  accent: 'sky' | 'violet'
 }
 
 export const products: Product[] = [
   {
     id: 'schooldash',
     name: 'SchoolDash',
-    tagline: 'School Management System',
+    status: 'live',
+    statusLabel: 'Live',
+    segment: 'K-12 Education',
+    subtitle: 'Complete School Management System',
     description:
-      'Go digital with a complete school management platform. Simplify attendance, academics, exams, timetables, and communication — all from one admin portal.',
-    href: 'https://schooldash.in/',
-    category: 'K-12 Education',
-    accent: 'sky',
+      'Built in-house by BeanBag. SchoolDash helps K-12 schools digitize attendance, academics, exams, fee collection, and parent communication from one unified platform.',
     features: [
       'Student & staff management',
-      'Attendance & academics',
-      'Exams & timetables',
-      'Fee collection & reports',
+      'Attendance & timetables',
+      'Exams & report cards',
+      'Fee collection & receipts',
       'Parent-teacher communication',
-      'Mobile apps for iOS & Android',
+      'iOS & Android mobile apps',
     ],
+    longDescription:
+      'A unified cloud platform and mobile suite connecting leadership, faculty, students, and parents across every academic and operational cycle — from initial admissions enquiry to real-time campus oversight.',
+    capabilities: [
+      'Enquiry-to-enrollment lifecycle',
+      'Role-specific web & mobile suites',
+      'AI-assisted learning & operational oversight',
+      'Real-time alerts, tracking & institutional records',
+    ],
+    accent: 'sky',
   },
   {
     id: 'collegedash',
     name: 'CollegeDash',
-    tagline: 'College Management & Automation',
+    status: 'soon',
+    statusLabel: 'Coming soon',
+    segment: 'Higher Education',
+    subtitle: 'College ERP & Campus Automation',
     description:
-      'Digitize your campus with an all-in-one college ERP. Manage admissions, academics, library, staff, LMS, grievances, and announcements from a single smart dashboard.',
-    href: 'https://collegedash.in/',
-    category: 'Higher Education',
-    accent: 'violet',
+      'Our upcoming all-in-one campus platform designed to streamline college admissions, LMS integration, library management, grievances, and accreditation reporting.',
     features: [
       'Admissions & enrollment',
       'Academics & LMS integration',
       'Library & staff management',
-      'Grievance & announcement system',
+      'Grievance & notice portal',
       'NAAC reporting tools',
-      'Student portal & website CMS',
+      'Student portal & CMS',
     ],
+    longDescription:
+      'A unified cloud platform built for colleges and higher-education institutions, bringing academic governance, independent departments, faculty, and students onto one connected system across every semester.',
+    capabilities: [
+      'Admissions, enrollment & student lifecycle',
+      'Department, faculty & student web and mobile apps',
+      'Semester, elective & examination management',
+      'Institutional analytics, placements & accreditation records',
+    ],
+    accent: 'violet',
   },
 ]
 
+export const schoolDash = products[0]
+export const collegeDash = products[1]
+
+/** Contact page link that pre-selects the CollegeDash Early Access topic. */
+export const collegeDashWaitlistHref = '/contact?topic=collegedash'
+export const schoolDashHref = site.schoolDashUrl
+
+// Tailwind class names are spelled out in full so the compiler can detect them.
 export const accentStyles = {
   sky: {
-    badge: 'bg-sky-500/10 text-sky-400 border-sky-500/20',
-    icon: 'bg-sky-500/15 text-sky-400',
-    glow: 'from-sky-500/15',
-    border: 'hover:border-sky-500/30',
-    check: 'text-sky-400',
-    logo: 'bg-sky-500',
+    text: 'text-sky-300',
+    chip: 'border-sky-400/20 bg-sky-400/10 text-sky-300',
+    icon: 'bg-sky-400/15 text-sky-300',
+    glow: 'bg-sky-500/20',
+    hoverBorder: 'hover:border-sky-400/30',
+    dot: 'bg-sky-400',
   },
   violet: {
-    badge: 'bg-violet-500/10 text-violet-400 border-violet-500/20',
-    icon: 'bg-violet-500/15 text-violet-400',
-    glow: 'from-violet-500/15',
-    border: 'hover:border-violet-500/30',
-    check: 'text-violet-400',
-    logo: 'bg-violet-500',
+    text: 'text-violet-300',
+    chip: 'border-violet-400/20 bg-violet-400/10 text-violet-300',
+    icon: 'bg-violet-400/15 text-violet-300',
+    glow: 'bg-violet-500/20',
+    hoverBorder: 'hover:border-violet-400/30',
+    dot: 'bg-violet-400',
   },
 } as const

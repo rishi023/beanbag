@@ -1,8 +1,8 @@
-# bean-bag
+# BeanBag Digi Studio — website
 
-Production-ready marketing website for **bean-bag** — a design, technology, and systems platform.
+Marketing site for BeanBag Digi Studio, a product & software studio in Thane, and creators of SchoolDash and CollegeDash.
 
-Built with React, TypeScript, Vite, and Tailwind CSS v4. Design inspired by the [Figma Make reference](https://www.figma.com/make/w25ne4tIbYOU94l6CyeZzr/Premium-Technology-Website-Design).
+Built with React, TypeScript, Vite and Tailwind CSS v4.
 
 ## Quick start
 
@@ -11,48 +11,30 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:5173](http://localhost:5173).
-
-## Scripts
+Open http://localhost:5173.
 
 | Command | Description |
 |---------|-------------|
 | `npm run dev` | Start development server |
-| `npm run build` | Production build |
+| `npm run build` | Type-check and production build |
+| `npm run lint` | Lint with oxlint |
 | `npm run preview` | Preview production build |
 
-## Structure
+## Pages
 
-```
-src/
-├── components/
-│   ├── layout/     Header, Footer
-│   ├── sections/   Page sections (Hero, Features, Pricing, etc.)
-│   └── ui/         Reusable UI (Button, Card, Badge, Accordion)
-├── hooks/          useScrollReveal
-└── lib/            Utilities (cn)
-```
+`/` Home · `/services` · `/products` · `/about` · `/contact` · `/privacy` · `/terms`
 
-## Sections
+The site is a single-page app: configure your host to serve `index.html` for every path.
 
-1. Sticky header with mobile hamburger menu
-2. Hero with product dashboard mockup
-3. Trust strip
-4. Value proposition
-5. Feature grid
-6. How it works (3-step workflow)
-7. Use cases by segment
-8. Integrations, security & stats
-9. Testimonials
-10. Pricing with annual/monthly toggle
-11. FAQ accordion
-12. Contact / demo request form
-13. Footer with final CTA
+## Before launch — content to fill in
 
-## Design tokens
+All in `src/data/site.ts` unless noted:
 
-- **Background:** `#000000` with subtle grid pattern
-- **Primary CTA:** White on black (inverted)
-- **Accent glow:** Indigo/purple radial gradients
-- **Typography:** Inter
-- **Icons:** Lucide React
+- `metrics`: real **schools digitized** and **students managed** counts (hidden while `null`).
+- `partnerLogos`: real school/client logos (monochrome) in `public/logos/`. The strip appears once added and scrolls as a marquee at 5+ logos.
+- `testimonials`: real quotes only. The section appears once added.
+- `formEndpoint`: optional form backend URL. Without it, the contact form sends inquiries via WhatsApp.
+- `schoolDashDemoUrl`: the SchoolDash demo-booking page.
+- `src/pages/AboutPage.tsx`: optional LinkedIn URLs for leadership.
+- `src/pages/SimplePages.tsx`: full Privacy Policy and Terms text.
+- Verify the infrastructure badges (AWS/Google Cloud, Razorpay/UPI, etc.) in `src/components/shared/Blocks.tsx` match what you run on.
