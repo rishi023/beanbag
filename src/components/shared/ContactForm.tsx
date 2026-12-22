@@ -1,9 +1,10 @@
-import { ArrowRight, CheckCircle2, Loader2, MessageCircle } from 'lucide-react'
+import { ArrowRight, Loader2, MessageCircle } from 'lucide-react'
 import { type FormEvent, useEffect, useState } from 'react'
 import { site, whatsappLink } from '../../data/site'
 import { useLocation } from '../../lib/router'
 import { cn } from '../../lib/utils'
 import { Button } from '../ui/Button'
+import { Mascot } from '../ui/Mascot'
 
 interface ContactFormProps {
   topics: { id: string; label: string }[]
@@ -98,9 +99,7 @@ export function ContactForm({
   if (status === 'sent') {
     return (
       <div className={cn('flex min-h-[420px] flex-col items-center justify-center rounded-3xl border border-lime/20 bg-lime/[0.04] p-10 text-center', className)}>
-        <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-lime/15 text-lime">
-          <CheckCircle2 className="h-7 w-7" />
-        </div>
+        <Mascot pose="approved" className="-my-4 w-44" />
         <p className="font-display text-2xl font-semibold text-white">Message received</p>
         <p className="mt-3 max-w-sm text-zinc-400">{successMessage}</p>
         {!site.formEndpoint && (

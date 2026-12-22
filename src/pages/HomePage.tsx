@@ -1,24 +1,14 @@
-import {
-  ArrowDown,
-  ArrowRight,
-  ArrowUpRight,
-  Check,
-  GraduationCap,
-  Layers,
-  PenTool,
-  Rocket,
-  School,
-  Workflow,
-} from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Boxes, Check, GraduationCap, Layers, RefreshCcw, School, Workflow } from 'lucide-react'
 import { CollegeDashPeek } from '../components/mockups/CollegeDashPeek'
 import { DesignBuildVisual, DiscoveryVisual, LaunchVisual } from '../components/mockups/ProcessVisuals'
 import { ParentAppPhone, SchoolDashDashboard, SchoolDashMini } from '../components/mockups/SchoolDashMockups'
-import { ContactDetails, LogoStrip, MetricsStrip, TechBadges, Testimonials } from '../components/shared/Blocks'
+import { ContactDetails, LogoStrip, MetricsStrip, Testimonials } from '../components/shared/Blocks'
 import { ContactForm } from '../components/shared/ContactForm'
 import { Accordion } from '../components/ui/Accordion'
 import { Badge } from '../components/ui/Badge'
 import { ButtonLink } from '../components/ui/Button'
 import { IconTile } from '../components/ui/Card'
+import { Mascot } from '../components/ui/Mascot'
 import { Reveal } from '../components/ui/Reveal'
 import { Section, SectionHeader } from '../components/ui/Section'
 import { accentStyles, collegeDash, schoolDash } from '../data/products'
@@ -74,16 +64,13 @@ function Hero() {
             The studio behind <span className="text-white">SchoolDash</span>, <span className="text-white">CollegeDash</span>,
             and focused digital products for growing teams.
           </p>
-          <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <ButtonLink to="/#contact" size="lg">
-              Start a Project <ArrowRight className="h-4 w-4 transition-transform group-hover/btn:translate-x-0.5" />
-            </ButtonLink>
-            <ButtonLink to="/#products" size="lg" variant="secondary">
-              Explore Our Products <ArrowDown className="h-4 w-4" />
+          <div className="mt-10">
+            <ButtonLink to="/contact" size="lg">
+              Book a Call <ArrowRight className="h-4 w-4 transition-transform group-hover/btn:translate-x-0.5" />
             </ButtonLink>
           </div>
           <p className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-zinc-500">
-            {['100% in-house engineering', 'Web, iOS & Android', 'Based in Thane, India'].map((t) => (
+            {['100% in-house engineering', 'Web, iOS & Android', 'Based in Mumbai'].map((t) => (
               <span key={t} className="inline-flex items-center gap-1.5">
                 <Check className="h-3.5 w-3.5 text-lime" /> {t}
               </span>
@@ -157,12 +144,9 @@ function Products() {
               <SchoolDashMini />
             </div>
             <FeatureList items={schoolDash.features} check={sd.text} />
-            <div className="relative mt-auto flex flex-col gap-3 pt-8 sm:flex-row">
+            <div className="relative mt-auto pt-8">
               <ButtonLink to={site.schoolDashUrl} variant="white">
                 Visit SchoolDash <ArrowUpRight className="h-4 w-4" />
-              </ButtonLink>
-              <ButtonLink to={site.schoolDashDemoUrl} variant="secondary">
-                Book a School Demo
               </ButtonLink>
             </div>
           </div>
@@ -218,12 +202,10 @@ function FeatureList({ items, check }: { items: string[]; check: string }) {
 
 function Impact() {
   return (
-    <section className="relative pb-8" aria-label="Reliability and infrastructure">
-      <div className="mx-auto max-w-7xl space-y-4 px-5 sm:px-6 lg:px-8">
-        <MetricsStrip />
-        <TechBadges />
-      </div>
-    </section>
+    <Section id="standards" className="pt-0 md:pt-4">
+      <SectionHeader eyebrow="Why teams trust us" title="Reliability and standards." align="center" />
+      <MetricsStrip />
+    </Section>
   )
 }
 
@@ -232,23 +214,23 @@ function Impact() {
 const services = [
   {
     icon: Layers,
-    title: 'Custom Web & Mobile Apps',
-    desc: 'End-to-end development of fast, scalable web applications and native mobile apps built for real-world reliability.',
+    title: 'Custom Management Software & ERPs',
+    desc: 'When generic software falls short of how a company runs, we build a custom platform around its core business processes.',
   },
   {
-    icon: PenTool,
-    title: 'UI/UX & Product Design',
-    desc: 'Intuitive user interfaces, interactive prototypes, and clean design systems that turn complex workflows into simple experiences.',
-  },
-  {
-    icon: Rocket,
-    title: 'SaaS & MVP Development',
-    desc: 'From initial idea to launch-ready subscription product, we help founders build, test, and scale software fast.',
+    icon: Boxes,
+    title: 'SaaS Product Development',
+    desc: 'We take subscription software from concept to release, bringing practical experience from running our own live platforms to multi-tenant architecture.',
   },
   {
     icon: Workflow,
-    title: 'Workflow Automation & Portals',
-    desc: 'Replace manual spreadsheets and disconnected tools with unified internal dashboards, CRMs, and client portals.',
+    title: 'Workflow Automation & Operational Portals',
+    desc: 'We build shared portals and rule-based automation that support external collaboration across your existing systems.',
+  },
+  {
+    icon: RefreshCcw,
+    title: 'Software Modernization & Integrations',
+    desc: 'We rebuild aging internal software and unify disconnected business systems into one connected infrastructure without interrupting daily operations.',
   },
 ]
 
@@ -259,8 +241,8 @@ function Services() {
         <SectionHeader
           className="mb-0 lg:sticky lg:top-32 lg:self-start"
           eyebrow="What we do"
-          title="From zero to v1 — and everything after."
-          description="Off-the-shelf tools force you to change how you work. We design and build tailored digital products that fit your exact operations."
+          title="Thoughtful systems for complex operations."
+          description="Off-the-shelf tools force you to change how you work. We build custom business software and platforms shaped around your exact operations."
         >
           <Link
             to="/services"
@@ -268,6 +250,7 @@ function Services() {
           >
             Explore our services <ArrowRight className="h-4 w-4" />
           </Link>
+          <Mascot pose="building" className="-ml-6 mt-6 hidden w-56 lg:block" />
         </SectionHeader>
 
         <div className="grid gap-4 sm:grid-cols-2">
@@ -303,8 +286,8 @@ const steps = [
   },
   {
     n: '02',
-    title: 'Design & Engineering',
-    desc: 'We craft clean UI/UX prototypes and build your software in agile sprints with weekly progress demos.',
+    title: 'Architecture & Engineering',
+    desc: 'We build and test your software in structured sprints with weekly progress demos.',
     visual: <DesignBuildVisual />,
   },
   {
@@ -318,7 +301,7 @@ const steps = [
 function Process() {
   return (
     <Section id="process" className="md:pt-44">
-      <SectionHeader eyebrow="Our process" title="From idea to production in three steps." align="center" />
+      <SectionHeader eyebrow="Our process" title="From idea to production in three steps" align="center" />
       <div className="relative grid gap-5 lg:grid-cols-3">
         {steps.map((s, i) => (
           <Reveal key={s.n} delay={i * 120}>
@@ -393,7 +376,9 @@ function FAQ() {
           eyebrow="FAQ"
           title="Questions, answered."
           description="About working with our studio, and about our education products."
-        />
+        >
+          <Mascot pose="curious" className="-ml-6 mt-4 hidden w-60 lg:block" />
+        </SectionHeader>
         <Reveal>
           <Accordion items={faqs} />
         </Reveal>
@@ -407,27 +392,30 @@ function FAQ() {
 function Contact() {
   return (
     <Section id="contact" className="pb-32">
-      <div className="relative overflow-hidden rounded-[2rem] border border-line-strong bg-panel">
-        <div className="lime-glow pointer-events-none absolute inset-0 opacity-70" aria-hidden />
-        <div className="relative grid lg:grid-cols-[1.25fr_0.75fr]">
-          <div className="p-7 sm:p-10 md:p-14">
-            <SectionHeader
-              className="mb-10 md:mb-12"
-              eyebrow="Get in touch"
-              title="What are we solving next?"
-              description="Share a few details below. Someone from our team will get back to you within 24 hours."
-            />
-            <ContactForm
-              topics={homeTopics}
-              detailsLabel="Project or inquiry details"
-              detailsPlaceholder="Tell us briefly what you're looking to build or ask..."
-              submitLabel="Send Message"
-              successMessage="Thanks for reaching out. Someone from our team will get back to you within 24 hours."
-            />
-          </div>
-          <div className="border-t border-line bg-ink/40 p-7 sm:p-10 md:p-14 lg:border-l lg:border-t-0">
-            <p className="mb-8 font-display text-xl font-semibold text-white">Reach us directly</p>
-            <ContactDetails />
+      <div className="relative">
+        <Mascot pose="peeking" className="absolute -top-[7.5rem] right-8 hidden w-48 md:block lg:right-24" />
+        <div className="relative overflow-hidden rounded-[2rem] border border-line-strong bg-panel">
+          <div className="lime-glow pointer-events-none absolute inset-0 opacity-70" aria-hidden />
+          <div className="relative grid lg:grid-cols-[1.25fr_0.75fr]">
+            <div className="p-7 sm:p-10 md:p-14">
+              <SectionHeader
+                className="mb-10 md:mb-12"
+                eyebrow="Get in touch"
+                title="What are we solving next?"
+                description="Share a few details below. Someone from our team will get back to you within 24 hours."
+              />
+              <ContactForm
+                topics={homeTopics}
+                detailsLabel="Project or inquiry details"
+                detailsPlaceholder="Tell us briefly what you're looking to build or ask..."
+                submitLabel="Send Message"
+                successMessage="Thanks for reaching out. Someone from our team will get back to you within 24 hours."
+              />
+            </div>
+            <div className="border-t border-line bg-ink/40 p-7 sm:p-10 md:p-14 lg:border-l lg:border-t-0">
+              <p className="mb-8 font-display text-xl font-semibold text-white">Reach us directly</p>
+              <ContactDetails />
+            </div>
           </div>
         </div>
       </div>

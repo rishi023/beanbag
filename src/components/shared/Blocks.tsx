@@ -1,4 +1,4 @@
-import { ArrowRight, Clock, Lock, Mail, MapPin, MessageCircle, Phone, ShieldCheck, Server, Wallet } from 'lucide-react'
+import { ArrowRight, Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
 import { metrics, partnerLogos, site, testimonials, whatsappLink } from '../../data/site'
 import { cn } from '../../lib/utils'
 import { ButtonLink } from '../ui/Button'
@@ -141,56 +141,41 @@ export function LogoStrip() {
 
 /* ------------------------------------------------------------ Metrics strip */
 
+/** "Reliability and standards": a single liquid-glass row of four values. */
 export function MetricsStrip() {
-  const shown = metrics.filter((m) => m.value).slice(0, 4)
   return (
     <Reveal>
-      <div className="grid grid-cols-2 overflow-hidden rounded-3xl border border-line-strong bg-white/[0.02] backdrop-blur-xl md:grid-cols-4">
-        {shown.map((m, i) => (
-          <div
-            key={m.label}
-            className={cn(
-              'relative px-6 py-8 text-center md:py-10',
-              i % 2 === 1 && 'border-l border-line',
-              i >= 2 && 'border-t border-line md:border-t-0',
-              i === 2 && 'md:border-l',
-            )}
-          >
-            <p className="font-display text-4xl font-semibold tracking-[-0.04em] text-white md:text-5xl">{m.value}</p>
-            <p className="mt-2 text-sm text-zinc-400">{m.label}</p>
-          </div>
-        ))}
+      <div className="relative">
+        {/* Slow-moving lime/indigo light behind the glass */}
+        <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[2rem]" aria-hidden>
+          <div className="absolute -left-10 top-1/2 h-56 w-72 -translate-y-1/2 animate-blob rounded-full bg-lime/25 blur-3xl" />
+          <div className="absolute left-1/2 top-0 h-48 w-80 animate-blob rounded-full bg-indigo-500/25 blur-3xl [animation-delay:-5s]" />
+          <div className="absolute -right-10 bottom-0 h-56 w-72 animate-blob rounded-full bg-emerald-300/15 blur-3xl [animation-delay:-9s]" />
+        </div>
+        <div className="glass-panel relative grid grid-cols-2 overflow-hidden rounded-[2rem] border border-white/10 md:grid-cols-4">
+          {metrics.map((m, i) => (
+            <div
+              key={m.label}
+              className={cn(
+                'group relative px-5 py-9 text-center transition-colors duration-300 hover:bg-white/[0.03] md:py-12',
+                i % 2 === 1 && 'border-l border-white/[0.08]',
+                i >= 2 && 'border-t border-white/[0.08] md:border-t-0',
+                i === 2 && 'md:border-l',
+              )}
+            >
+              <span
+                className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-lime/60 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                aria-hidden
+              />
+              <p className="bg-gradient-to-b from-lime to-emerald-300 bg-clip-text font-display text-4xl font-semibold tracking-[-0.04em] text-transparent drop-shadow-[0_0_24px_rgba(184,249,87,0.35)] md:text-5xl">
+                {m.value}
+              </p>
+              <p className="mt-2.5 text-sm text-zinc-300">{m.label}</p>
+            </div>
+          ))}
+        </div>
       </div>
     </Reveal>
-  )
-}
-
-/* --------------------------------------------------------------- Tech badges */
-
-const techBadges = [
-  { icon: Server, title: 'AWS / Google Cloud', desc: 'Hosted on trusted cloud infrastructure' },
-  { icon: Lock, title: '256-bit SSL', desc: 'Encrypted in transit, end to end' },
-  { icon: Wallet, title: 'Razorpay / UPI', desc: 'Integrated payments schools trust' },
-  { icon: ShieldCheck, title: 'Daily backups', desc: 'Automated, so data is never lost' },
-]
-
-export function TechBadges() {
-  return (
-    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-      {techBadges.map((b, i) => (
-        <Reveal key={b.title} delay={i * 80}>
-          <div className="flex h-full items-center gap-4 rounded-2xl border border-line bg-panel/60 p-4">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/[0.04] text-zinc-200">
-              <b.icon className="h-[18px] w-[18px]" />
-            </div>
-            <div>
-              <p className="text-sm font-semibold text-white">{b.title}</p>
-              <p className="text-xs text-zinc-500">{b.desc}</p>
-            </div>
-          </div>
-        </Reveal>
-      ))}
-    </div>
   )
 }
 

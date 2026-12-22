@@ -1,20 +1,20 @@
-import { ArrowRight, Check, Cloud, Database, FileText, Rocket, ShieldCheck, User } from 'lucide-react'
+import { ArrowRight, Check, Cloud, Database, FileText, Plus, Rocket, ShieldCheck } from 'lucide-react'
 import { cn } from '../../lib/utils'
 
 const frame = 'relative h-44 overflow-hidden rounded-xl border border-line bg-ink/80 p-4'
 
-/** Step 01 — a mapped user journey. */
+/** Step 01 — a mapped system blueprint (industry-neutral). */
 export function DiscoveryVisual() {
   const nodes = [
-    { icon: User, label: 'Parent' },
-    { icon: FileText, label: 'Enquiry' },
+    { icon: Plus, label: 'Intake' },
+    { icon: FileText, label: 'Permissions' },
     { icon: Check, label: 'Approval' },
-    { icon: Database, label: 'Records' },
+    { icon: Database, label: 'Ledger' },
   ]
   return (
     <div className={frame} aria-hidden>
       <div className="grid-bg absolute inset-0 opacity-60" />
-      <p className="relative mb-4 text-[10px] font-medium uppercase tracking-widest text-zinc-500">User journey · v0.3</p>
+      <p className="relative mb-4 text-[10px] font-medium uppercase tracking-widest text-zinc-500">System blueprint · v1.0</p>
       <div className="relative flex items-center justify-between">
         {nodes.map((n, i) => (
           <div key={n.label} className="flex items-center">
@@ -34,7 +34,7 @@ export function DiscoveryVisual() {
         ))}
       </div>
       <div className="relative mt-4 flex gap-1.5">
-        {['Goals', 'Roles', 'Data model', 'Integrations'].map((t) => (
+        {['Scope', 'Roles', 'Data model', 'APIs'].map((t) => (
           <span key={t} className="rounded-full border border-line-strong bg-white/[0.03] px-2 py-0.5 text-[9px] text-zinc-400">
             {t}
           </span>
@@ -63,14 +63,14 @@ export function DesignBuildVisual() {
       <div className="relative rounded-lg border border-line-strong bg-panel p-2.5">
         <ArrowRight className="absolute -left-[18px] top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-lime" />
         <p className="mb-2 text-[8px] uppercase tracking-widest text-lime/80">Shipped UI</p>
-        <p className="text-[10px] font-semibold text-white">Fee overview</p>
-        <p className="mb-2 text-[8px] text-zinc-500">Term 2 · All classes</p>
+        <p className="text-[10px] font-semibold text-white">Operations overview</p>
+        <p className="mb-2 text-[8px] text-zinc-500">Q4 · All branches</p>
         <div className="grid grid-cols-2 gap-1.5">
           {[
-            ['₹18.6L', 'Collected', 'text-lime'],
-            ['82%', 'On time', 'text-sky-300'],
-            ['214', 'Receipts', 'text-violet-300'],
-            ['12', 'Pending', 'text-amber-300'],
+            ['₹42.8L', 'Settled', 'text-lime'],
+            ['99.4%', 'On-time', 'text-sky-300'],
+            ['1,420', 'Orders', 'text-violet-300'],
+            ['18', 'Pending', 'text-amber-300'],
           ].map(([v, l, c]) => (
             <div key={l} className="rounded border border-white/[0.06] bg-white/[0.03] px-1.5 py-1">
               <p className={cn('text-[10px] font-semibold', c)}>{v}</p>

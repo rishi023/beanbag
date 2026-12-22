@@ -40,7 +40,7 @@ export function Footer() {
               <Logo />
             </Link>
             <p className="mt-5 text-sm leading-relaxed text-zinc-400">
-              {site.legalName} is a product and software studio in Thane, building custom software for
+              {site.legalName} is a product and software studio in Mumbai, building custom software for
               businesses and the education platforms SchoolDash and CollegeDash.
             </p>
             <ul className="mt-6 space-y-2.5 text-sm text-zinc-400">

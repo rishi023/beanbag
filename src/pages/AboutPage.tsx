@@ -1,4 +1,5 @@
 import { ArrowRight, ArrowUpRight, Calculator, FileSignature, MapPin, Phone, Wrench } from 'lucide-react'
+import { Mascot } from '../components/ui/Mascot'
 import { ClosingCTA, PageHero } from '../components/shared/Blocks'
 import { ButtonLink } from '../components/ui/Button'
 import { IconTile } from '../components/ui/Card'
@@ -8,19 +9,24 @@ import { schoolDashHref } from '../data/products'
 import { Link } from '../components/ui/Link'
 import { usePageMeta } from '../lib/seo'
 
-/** Add a LinkedIn URL to show the link on a leader's card. */
+/**
+ * Leaders are stacked one above the other. `photo` is a path in /public; leave it
+ * empty to show a monogram portrait. Add a LinkedIn URL to show the link.
+ */
 const leaders = [
   {
     name: 'Vijayashree Shirke',
     role: 'Founder',
     bio: 'Handles business, operations, sales, and finance across BeanBag and our platforms. Keeps the plans realistic and the invoices sensible.',
-    linkedin: '',
+    linkedin: 'https://www.linkedin.com/in/vijayashree-shirke-b155671a9/',
+    photo: '/team/vijayashree.webp',
   },
   {
-    name: 'Deo',
+    name: 'Dev',
     role: 'Chief Technology Officer',
     bio: 'Runs architecture, engineering, security, and releases across our platforms and client builds. Mostly allergic to shortcuts.',
     linkedin: '',
+    photo: '',
   },
 ]
 
@@ -34,43 +40,58 @@ const rules = [
 export function AboutPage() {
   usePageMeta({
     path: '/about',
-    title: 'About BeanBag — Software Company in Thane',
+    title: 'About BeanBag — Software Company in Mumbai',
     description:
-      'Learn about BeanBag, a Thane-based software company building custom management systems, ERPs, SaaS products, and its own education platforms.',
+      'Learn about BeanBag, a Mumbai-based software company building custom management systems, ERPs, SaaS products, and its own education platforms.',
   })
 
   return (
     <>
       <PageHero
-        eyebrow="About"
+        eyebrow="About us"
         title={
           <>
-            We make software.{' '}
-            <span className="bg-gradient-to-r from-lime to-emerald-300 bg-clip-text text-transparent">Then we actually live with it.</span>
+            Built on clarity, ownership,{' '}
+            <span className="bg-gradient-to-r from-lime to-emerald-300 bg-clip-text text-transparent">and good engineering.</span>
           </>
         }
-        description="A Thane software company running our own education platforms alongside custom work for businesses."
+        description="A software company shaped by a simple belief: good software should make complex work feel ordinary."
+        aside={<Mascot pose="sitting" className="mx-auto hidden w-full max-w-sm lg:block" />}
       >
         <ButtonLink to="/contact" size="lg">
-          Start a Project <ArrowRight className="h-4 w-4 transition-transform group-hover/btn:translate-x-0.5" />
+          Talk to us <ArrowRight className="h-4 w-4 transition-transform group-hover/btn:translate-x-0.5" />
         </ButtonLink>
       </PageHero>
 
-      {/* Who we are */}
+      {/* Our story */}
       <Section className="pt-4 md:pt-8">
-        <div className="grid gap-12 lg:grid-cols-[1fr_1fr] lg:gap-20">
-          <Reveal>
-            <Eyebrow>Who we are</Eyebrow>
+        <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+          <Reveal className="lg:sticky lg:top-32 lg:self-start">
+            <Eyebrow>Our story</Eyebrow>
             <h2 className="text-balance font-display text-4xl font-semibold tracking-[-0.03em] text-white sm:text-5xl">
-              Less hand-waving, more working software.
+              How a design studio became a software company.
             </h2>
           </Reveal>
-          <Reveal delay={120} className="lg:pt-10">
-            <p className="text-pretty text-xl leading-relaxed text-zinc-300">
-              BeanBag runs its own live platforms alongside custom builds for companies. Having our own users call us when
-              something goes wrong has a funny way of keeping our standards high for everyone else.
+          <Reveal delay={120} className="space-y-6 text-pretty text-lg leading-relaxed text-zinc-400 lg:pt-10">
+            <p>
+              BeanBag started out as a marketing design studio, spending its first three years working on brand
+              identities, campaigns, and visual communication for growing businesses.
             </p>
-            <div className="mt-10 grid grid-cols-2 gap-4">
+            <p>
+              By the third year, client conversations were consistently moving beyond marketing. Businesses needed
+              internal workflows, custom portals, and working software to run their actual operations.
+            </p>
+            <p>
+              Around that time, founder <span className="text-white">Vijayashree</span> met{' '}
+              <span className="text-white">Dev</span> during a trip to the mountains. What began as conversations about
+              technology and building long-term products turned into a clear working partnership, with Dev joining
+              BeanBag as Chief Technology Officer.
+            </p>
+            <p className="text-xl text-zinc-200">
+              With brand clarity, business operations, and core engineering under one roof, BeanBag transitioned fully
+              into a software company, building custom business systems alongside its own platforms.
+            </p>
+            <div className="grid grid-cols-2 gap-4 pt-4">
               <Link to={schoolDashHref} className="group rounded-2xl border border-line bg-panel/60 p-5 transition-colors hover:border-sky-400/30">
                 <p className="text-xs uppercase tracking-widest text-zinc-500">Live</p>
                 <p className="mt-1 font-display text-xl font-semibold text-white">SchoolDash ↗</p>
@@ -91,33 +112,50 @@ export function AboutPage() {
           title="The people on the hook."
           description="You talk to the people making the calls, not a relay race of account managers."
         />
-        <div className="grid gap-5 md:grid-cols-2">
+        <div className="mx-auto max-w-5xl space-y-6">
           {leaders.map((l, i) => (
             <Reveal key={l.name} delay={i * 120}>
-              <article className="card-sheen group relative h-full overflow-hidden rounded-3xl border border-line p-8 md:p-10">
-                <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-lime/0 blur-3xl transition-colors duration-500 group-hover:bg-lime/10" aria-hidden />
-                <div className="flex items-start justify-between">
-                  <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-line-strong bg-gradient-to-br from-white/10 to-white/[0.02] font-display text-xl font-semibold text-white">
-                    {l.name
-                      .split(' ')
-                      .map((p) => p[0])
-                      .join('')}
-                  </div>
+              <article className="card-sheen group relative grid overflow-hidden rounded-[2rem] border border-line transition-colors duration-300 hover:border-lime/25 sm:min-h-[20rem] sm:grid-cols-[minmax(0,15rem)_1fr] md:grid-cols-[minmax(0,19rem)_1fr]">
+                <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-lime/0 blur-3xl transition-colors duration-500 group-hover:bg-lime/10" aria-hidden />
+                <div className="relative aspect-[4/5] overflow-hidden border-b border-line sm:aspect-auto sm:min-h-full sm:border-b-0 sm:border-r">
+                  {l.photo ? (
+                    <img
+                      src={l.photo}
+                      alt={`${l.name}, ${l.role} of BeanBag`}
+                      width={720}
+                      height={900}
+                      loading="lazy"
+                      className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
+                    />
+                  ) : (
+                    <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-panel-2 via-ink to-ink">
+                      <div className="grid-bg absolute inset-0 opacity-70" aria-hidden />
+                      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,rgba(184,249,87,0.14),transparent_60%)]" aria-hidden />
+                      <span className="relative font-display text-7xl font-semibold tracking-tight text-white/90" aria-hidden>
+                        {l.name
+                          .split(' ')
+                          .map((p) => p[0])
+                          .join('')}
+                      </span>
+                    </div>
+                  )}
+                </div>
+                <div className="relative flex flex-col justify-center p-8 md:p-12">
+                  <p className="font-medium text-lime">{l.role}</p>
+                  <h3 className="mt-2 font-display text-3xl font-semibold tracking-tight text-white md:text-4xl">{l.name}</h3>
+                  <p className="mt-5 max-w-xl text-pretty text-[17px] leading-relaxed text-zinc-400">{l.bio}</p>
                   {l.linkedin && (
                     <a
                       href={l.linkedin}
                       target="_blank"
                       rel="noopener"
                       aria-label={`${l.name} on LinkedIn`}
-                      className="inline-flex items-center gap-1 rounded-full border border-line-strong px-3 py-1.5 text-xs font-medium text-zinc-400 transition-colors hover:text-white"
+                      className="mt-8 inline-flex w-fit items-center gap-1.5 rounded-full border border-line-strong px-4 py-2 text-sm font-medium text-zinc-300 transition-colors hover:border-white/25 hover:text-white"
                     >
-                      LinkedIn <ArrowUpRight className="h-3.5 w-3.5" />
+                      LinkedIn <ArrowUpRight className="h-4 w-4" />
                     </a>
                   )}
                 </div>
-                <h3 className="mt-8 font-display text-2xl font-semibold tracking-tight text-white">{l.name}</h3>
-                <p className="mt-1 font-medium text-lime">{l.role}</p>
-                <p className="mt-4 text-pretty text-[15px] leading-relaxed text-zinc-400">{l.bio}</p>
               </article>
             </Reveal>
           ))}
@@ -125,7 +163,7 @@ export function AboutPage() {
         <Reveal>
           <p className="mt-8 flex items-center justify-center gap-2 text-center text-zinc-400">
             <MapPin className="h-4 w-4 text-lime" />
-            Backed by developers, QA, and rollout folks working out of Thane.
+            Backed by developers, QA, and rollout folks working out of Mumbai.
           </p>
         </Reveal>
       </Section>
@@ -146,27 +184,6 @@ export function AboutPage() {
             </Reveal>
           ))}
         </div>
-      </Section>
-
-      {/* Company details */}
-      <Section className="pt-0 md:pt-0">
-        <Reveal>
-          <div className="grid gap-10 rounded-3xl border border-line bg-panel/50 p-8 md:grid-cols-[0.6fr_1.4fr] md:p-12">
-            <h2 className="font-display text-3xl font-semibold tracking-tight text-white md:text-4xl">The basics.</h2>
-            <dl className="divide-y divide-line">
-              {[
-                ['Location', 'Thane West, Maharashtra, India'],
-                ['Focus', 'Custom management software, ERPs, SaaS products, and institutional platforms'],
-                ['Platforms', 'SchoolDash (Live) • CollegeDash (In Development)'],
-              ].map(([k, v]) => (
-                <div key={k} className="grid gap-1 py-5 first:pt-0 last:pb-0 sm:grid-cols-[140px_1fr] sm:gap-6">
-                  <dt className="text-sm font-medium uppercase tracking-widest text-zinc-500">{k}</dt>
-                  <dd className="text-[17px] text-white">{v}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </Reveal>
       </Section>
 
       <ClosingCTA />

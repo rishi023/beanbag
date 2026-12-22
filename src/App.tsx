@@ -1,3 +1,4 @@
+import { BeanCursor } from './components/layout/BeanCursor'
 import { Footer } from './components/layout/Footer'
 import { Header } from './components/layout/Header'
 import { useLocation } from './lib/router'
@@ -35,6 +36,7 @@ function App() {
         <Page key={pathname} />
       </main>
       <Footer />
+      <BeanCursor />
     </>
   )
 }

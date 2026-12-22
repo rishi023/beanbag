@@ -35,7 +35,7 @@ export const products: Product[] = [
       'iOS & Android mobile apps',
     ],
     longDescription:
-      'A unified cloud platform and mobile suite connecting leadership, faculty, students, and parents across every academic and operational cycle — from initial admissions enquiry to real-time campus oversight.',
+      'A unified cloud platform and mobile suite connecting leadership, faculty, students, and parents across every academic and operational cycle, from initial admissions enquiry to real-time campus oversight.',
     capabilities: [
       'Enquiry-to-enrollment lifecycle',
       'Role-specific web & mobile suites',

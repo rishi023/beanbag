@@ -170,10 +170,13 @@ export function Header() {
           </nav>
 
           <div className="flex items-center gap-2">
-            <ButtonLink to="/contact" size="sm" className="hidden h-10 sm:inline-flex">
+            <Link
+              to="/contact"
+              className="liquid-glass group/btn hidden h-10 items-center gap-2 rounded-full px-5 text-sm font-semibold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime/60 sm:inline-flex"
+            >
               Start a Project
-              <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover/btn:translate-x-0.5" />
-            </ButtonLink>
+              <ArrowRight className="h-3.5 w-3.5 text-lime transition-transform group-hover/btn:translate-x-0.5" />
+            </Link>
             <button
               type="button"
               className="inline-flex h-10 w-10 items-center justify-center rounded-full text-zinc-300 transition-colors hover:bg-white/5 hover:text-white md:hidden"

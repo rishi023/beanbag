@@ -8,9 +8,9 @@ import { usePageMeta } from '../lib/seo'
 export function ContactPage() {
   usePageMeta({
     path: '/contact',
-    title: 'Contact BeanBag — Software Company in Thane',
+    title: 'Contact BeanBag — Software Company in Mumbai',
     description:
-      'Reach BeanBag in Thane West for custom management software, ERPs, SaaS products, system integrations, or CollegeDash early access.',
+      'Reach BeanBag in Mumbai for custom management software, ERPs, SaaS products, system integrations, or CollegeDash early access.',
   })
 
   return (

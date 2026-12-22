@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-Marketing site for **BeanBag Digi Studio** ("BeanBag" in the navbar, "BeanBag Digi Studio" in footer/legal copy — never "bean-bag"/"BEAN-BAG"). It's a product & software studio in Thane that builds custom software and owns SchoolDash (live, schooldash.in) and CollegeDash (coming soon). React 19 + TypeScript + Vite 8 + Tailwind CSS v4. No backend, no tests.
+Marketing site for **BeanBag Digi Studio** ("BeanBag" in the navbar, "BeanBag Digi Studio" in footer/legal copy — never "bean-bag"/"BEAN-BAG"). It's a product & software studio in Mumbai that builds custom software and owns SchoolDash (live, schooldash.in) and CollegeDash (coming soon). React 19 + TypeScript + Vite 8 + Tailwind CSS v4. No backend, no tests.
 
 ## Commands
 

@@ -62,7 +62,6 @@ const models = [
     bestFor: 'Building a new software system, SaaS product, portal, or upgrade with a clear list of requirements.',
     how: 'We agree on the work, timeline, and cost before starting, and share regular updates until the software goes live.',
     includes: ['One main point of contact', 'Complete build and launch', 'Full ownership of the code and files'],
-    featured: true,
   },
   {
     icon: Repeat,
@@ -70,7 +69,6 @@ const models = [
     bestFor: 'Companies that need regular updates, new features, and upkeep after their software is live.',
     how: 'You pay a set monthly fee, and our team handles ongoing changes, fixes, and day-to-day upkeep.',
     includes: ['Regular updates and new additions', 'Hosting, security, and uptime checks', 'Direct access to the team lead'],
-    featured: false,
   },
 ]
 
@@ -97,10 +95,7 @@ export function ServicesPage() {
         description="From proprietary internal software to full-scale SaaS products, we handle the architecture, development, and ongoing support."
       >
         <ButtonLink to="/contact" size="lg">
-          Start a Project <ArrowRight className="h-4 w-4 transition-transform group-hover/btn:translate-x-0.5" />
-        </ButtonLink>
-        <ButtonLink to="/services#engagement" size="lg" variant="secondary">
-          How we engage
+          Book a Call <ArrowRight className="h-4 w-4 transition-transform group-hover/btn:translate-x-0.5" />
         </ButtonLink>
       </PageHero>
 
@@ -142,17 +137,17 @@ export function ServicesPage() {
         <div className="mx-auto grid max-w-5xl gap-5 md:grid-cols-2">
           {models.map((m, i) => (
             <Reveal key={m.name} delay={i * 120} className="h-full">
-              <div
-                className={cn(
-                  'relative flex h-full flex-col overflow-hidden rounded-3xl border p-8 md:p-10',
-                  m.featured ? 'border-lime/30 bg-gradient-to-b from-lime/[0.07] to-panel' : 'card-sheen border-line',
-                )}
-              >
-                <IconTile className={m.featured ? 'border-lime/30 bg-lime/10' : undefined}>
+              {/* Highlights on hover, so neither model reads as the default. */}
+              <div className="card-sheen group relative flex h-full flex-col overflow-hidden rounded-3xl border border-line p-8 transition-all duration-300 hover:-translate-y-1 hover:border-lime/30 md:p-10">
+                <div
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-b from-lime/[0.08] to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                  aria-hidden
+                />
+                <IconTile className="relative transition-colors duration-300 group-hover:border-lime/30 group-hover:bg-lime/10">
                   <m.icon className="h-5 w-5" />
                 </IconTile>
-                <h3 className="mt-8 font-display text-2xl font-semibold tracking-tight text-white">{m.name}</h3>
-                <dl className="mt-6 space-y-5 text-[15px] leading-relaxed">
+                <h3 className="relative mt-8 font-display text-2xl font-semibold tracking-tight text-white">{m.name}</h3>
+                <dl className="relative mt-6 space-y-5 text-[15px] leading-relaxed">
                   <div>
                     <dt className="text-xs font-semibold uppercase tracking-[0.18em] text-zinc-500">Best for</dt>
                     <dd className="mt-1.5 text-zinc-300">{m.bestFor}</dd>
@@ -162,7 +157,7 @@ export function ServicesPage() {
                     <dd className="mt-1.5 text-zinc-300">{m.how}</dd>
                   </div>
                 </dl>
-                <ul className="mt-8 space-y-3 border-t border-line pt-6">
+                <ul className="relative mt-8 space-y-3 border-t border-line pt-6">
                   {m.includes.map((inc) => (
                     <li key={inc} className="flex items-center gap-3 text-[15px] text-white">
                       <Check className="h-4 w-4 shrink-0 text-lime" /> {inc}
