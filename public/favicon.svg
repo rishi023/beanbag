@@ -1,12 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
-  <rect width="32" height="32" rx="6" fill="#ffffff"/>
-  <text
-    x="16"
-    y="21"
-    text-anchor="middle"
-    font-family="Inter, ui-sans-serif, system-ui, sans-serif"
-    font-size="13"
-    font-weight="700"
-    fill="#000000"
-  >BB</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="-20 -10 486 486">
+  <rect x="-20" y="-10" width="486" height="486" rx="96" fill="#0a0a0c"/>
+  <defs>
+    <mask id="b"><rect x="-20" y="-10" width="486" height="486" fill="#fff"/><circle cx="177" cy="287" r="72" fill="#000"/></mask>
+  </defs>
+  <g fill="#b8f957" mask="url(#b)">
+    <circle cx="64" cy="64" r="54"/>
+    <rect x="10" y="64" width="108" height="224"/>
+    <circle cx="176" cy="288" r="166"/>
+  </g>
+  <circle cx="389" cy="387" r="47" fill="#5f5f5f"/>
 </svg>
