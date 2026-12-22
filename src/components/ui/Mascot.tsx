@@ -14,7 +14,7 @@ export function Mascot({ pose, className }: { pose: MascotPose; className?: stri
       loading="lazy"
       decoding="async"
       draggable={false}
-      className={cn('mascot-fade pointer-events-none select-none', className)}
+      className={cn('mascot-fade pointer-events-none block select-none', className)}
     />
   )
 }

@@ -56,7 +56,7 @@ export function AboutPage() {
           </>
         }
         description="A software company shaped by a simple belief: good software should make complex work feel ordinary."
-        aside={<Mascot pose="sitting" className="mx-auto hidden w-full max-w-sm lg:block" />}
+        aside={<Mascot pose="sitting" className="mx-auto -mt-6 w-56 sm:w-72 lg:mt-0 lg:w-full lg:max-w-sm" />}
       >
         <ButtonLink to="/contact" size="lg">
           Talk to us <ArrowRight className="h-4 w-4 transition-transform group-hover/btn:translate-x-0.5" />

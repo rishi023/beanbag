@@ -244,13 +244,15 @@ function Services() {
           title="Thoughtful systems for complex operations."
           description="Off-the-shelf tools force you to change how you work. We build custom business software and platforms shaped around your exact operations."
         >
-          <Link
-            to="/services"
-            className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-white transition-colors hover:text-lime"
-          >
-            Explore our services <ArrowRight className="h-4 w-4" />
-          </Link>
-          <Mascot pose="building" className="-ml-6 mt-6 hidden w-56 lg:block" />
+          <div className="flex items-center justify-between gap-4 lg:block">
+            <Link
+              to="/services"
+              className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-white transition-colors hover:text-lime"
+            >
+              Explore our services <ArrowRight className="h-4 w-4" />
+            </Link>
+            <Mascot pose="building" className="-mb-6 mt-2 w-32 shrink-0 sm:w-40 lg:-ml-6 lg:mb-0 lg:mt-6 lg:w-56" />
+          </div>
         </SectionHeader>
 
         <div className="grid gap-4 sm:grid-cols-2">
@@ -377,7 +379,7 @@ function FAQ() {
           title="Questions, answered."
           description="About working with our studio, and about our education products."
         >
-          <Mascot pose="curious" className="-ml-6 mt-4 hidden w-60 lg:block" />
+          <Mascot pose="curious" className="-mb-8 ml-auto mt-2 w-32 sm:w-40 lg:-ml-6 lg:mb-0 lg:mt-4 lg:w-60" />
         </SectionHeader>
         <Reveal>
           <Accordion items={faqs} />
@@ -393,7 +395,7 @@ function Contact() {
   return (
     <Section id="contact" className="pb-32">
       <div className="relative">
-        <Mascot pose="peeking" className="absolute -top-[7.5rem] right-8 hidden w-48 md:block lg:right-24" />
+        <Mascot pose="peeking" className="absolute -top-[4.6rem] right-5 w-28 sm:-top-[6rem] sm:w-36 md:-top-[7.5rem] md:right-8 md:w-48 lg:right-24" />
         <div className="relative overflow-hidden rounded-[2rem] border border-line-strong bg-panel">
           <div className="lime-glow pointer-events-none absolute inset-0 opacity-70" aria-hidden />
           <div className="relative grid lg:grid-cols-[1.25fr_0.75fr]">
